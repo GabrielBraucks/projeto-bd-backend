@@ -1,11 +1,11 @@
 # Projeto de Banco de Dados — API REST
 
-API REST desenvolvida em Node.js com Express, Knex, SQLite (`better-sqlite3`), autenticação JWT, criptografia de senhas com `bcrypt` e validação de entrada com `zod`.
+API REST desenvolvida em Node.js com Express, Knex, MySQL (`mysql2`) / SQLite (`better-sqlite3`), autenticação JWT, criptografia de senhas com `bcrypt` e validação de entrada com `zod`.
 
 ## Stack e Dependências
 
 - **Express** — Roteamento e middlewares HTTP
-- **Knex** + **better-sqlite3** — Query builder, migrations, seeds e banco SQLite
+- **Knex** + **mysql2** / **better-sqlite3** — Query builder, migrations, seeds e suporte a MySQL ou SQLite
 - **bcrypt** — Hash seguro de senhas
 - **jsonwebtoken** — Autenticação stateless via JWT (com invalidação por `token_version`)
 - **zod** — Validação de `body`, `query` e `params`
@@ -52,11 +52,13 @@ cd backend
 npm install
 ```
 
-3. Verifique o arquivo `.env` (já incluído com valores padrão de desenvolvimento; ajuste `JWT_SECRET` para produção):
+3. Verifique o arquivo `.env` (ajuste `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` para seu MySQL, ou use `DB_CLIENT=better-sqlite3` para SQLite local, e altere `JWT_SECRET` em produção):
 
 ```bash
 cp .env.example .env
 ```
+
+> **Nota (MySQL):** Crie o schema no MySQL antes de rodar as migrations (ex.: `CREATE DATABASE IF NOT EXISTS projeto_logico CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;`).
 
 4. Execute as migrations (e opcionalmente o seed de instrumentos iniciais):
 

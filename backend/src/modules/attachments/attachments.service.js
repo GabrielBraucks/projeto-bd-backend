@@ -41,8 +41,7 @@ async function createAttachment(songId, { nome, conteudo }) {
       nome: nome ?? null,
       conteudo,
       musica_id: songId,
-    })
-    .returning('id');
+    });
 
   const id = typeof inserted === 'object' ? inserted.id : inserted;
   return getAttachmentById(songId, id);

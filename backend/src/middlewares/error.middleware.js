@@ -41,7 +41,41 @@ function errorMiddleware(err, req, res, next) {
     });
   }
 
-  if (err && (err.code === 'SQLITE_CONSTRAINT_UNIQUE' || err.errno === 19)) {
+  if (
+    err &&
+    (err.code === 'SQLITE_CONSTRAINT_UNIQUE' ||
+      err.code === 'ER_DUP_ENTRY' ||
+      err.errno === 1062)
+  ) {
+    return res.status(409).json({
+      error: {
+        code: 'CONFLICT',
+        message: 'Registro duplicado',
+        details: [],
+      },
+    });
+  }
+
+  if (
+    err &&
+    (err.code === 'SQLITE_CONSTRAINT_FOREIGNKEY' ||
+      err.code === 'ER_NO_REFERENCED_ROW_2' ||
+      err.code === 'ER_ROW_IS_REFERENCED_2' ||
+      err.code === 'ER_NO_REFERENCED_ROW' ||
+      err.code === 'ER_ROW_IS_REFERENCED' ||
+      err.errno === 1451 ||
+      err.errno === 1452)
+  ) {
+    return res.status(409).json({
+      error: {
+        code: 'FOREIGN_KEY_CONFLICT',
+        message: 'Operação bloqueada por vínculo com outros registros',
+        details: [],
+      },
+    });
+  }
+
+  if (err && err.errno === 19) {
     const msg = String(err.message || '');
     if (msg.includes('UNIQUE')) {
       return res.status(409).json({

@@ -159,8 +159,7 @@ async function createMusician(data) {
         status: 'ACTIVE',
         criado_em: now,
         atualizado_em: now,
-      })
-      .returning('id');
+      });
 
     const id = typeof inserted === 'object' ? inserted.id : inserted;
 

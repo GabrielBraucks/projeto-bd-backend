@@ -32,8 +32,7 @@ async function createLink(songId, { url, descricao }) {
       url,
       descricao: descricao ?? null,
       musica_id: songId,
-    })
-    .returning('id');
+    });
 
   const id = typeof inserted === 'object' ? inserted.id : inserted;
   const row = await db('link').where({ id }).first();
