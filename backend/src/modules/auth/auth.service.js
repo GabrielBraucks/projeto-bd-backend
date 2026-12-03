@@ -58,8 +58,7 @@ async function initialSetup({ nome, email, senha }) {
         token_version: 0,
         criado_em: now,
         atualizado_em: now,
-      })
-      .returning('id');
+      });
 
     const userId = typeof inserted === 'object' ? inserted.id : inserted;
     return trx('usuario').where({ id: userId }).first();

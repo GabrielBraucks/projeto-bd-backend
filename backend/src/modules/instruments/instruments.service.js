@@ -56,8 +56,7 @@ async function createInstrument({ nome }) {
   }
 
   const [inserted] = await db('instrumento')
-    .insert({ nome, status: 'ACTIVE' })
-    .returning('id');
+    .insert({ nome, status: 'ACTIVE' });
 
   const id = typeof inserted === 'object' ? inserted.id : inserted;
   return getInstrumentById(id);
